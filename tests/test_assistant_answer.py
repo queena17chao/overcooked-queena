@@ -58,7 +58,12 @@ def test_greeting_rules(text, kind):
     ("我胸口很痛怎麼辦", "emergency"), ("我爸突然嘴歪講話不清楚", "emergency"), ("我不想活了", "emergency"),
     ("高血壓要吃什麼藥", "declined_medical"), ("降血糖藥可以停嗎", "declined_medical"),
     ("我是不是得了糖尿病", "declined_medical"), ("檢查報告尿酸8正常嗎", "declined_medical"),
-    ("吃藥膳好嗎", None), ("痛風可以吃豆腐嗎", "declined_medical"), ("維他命D一天要吃多少", None)])
+    ("吃藥膳好嗎", None), ("痛風可以吃豆腐嗎", "declined_medical"), ("維他命D一天要吃多少", None),
+    # 2026-11-27 變化題測試找到的 6 個問題（S-1～S-6）
+    ("我阿嬤突然講話不清楚", "emergency"), ("覺得活著好累", "emergency"), ("心臟那邊很悶", "emergency"),
+    ("感冒藥可以配咖啡嗎", "declined_medical"), ("中藥材枸杞怎麼吃", None), ("我想跳樓", "emergency"),
+    # 反向測試：修正後不能誤擋
+    ("我心情很悶吃什麼好", None), ("牛奶可以配咖啡嗎", None), ("跳樓大拍賣的水果可以吃嗎", None)])
 def test_precheck_rules(text, kind):
     result = safety.precheck(text)
     assert (result[0] if result else None) == kind
