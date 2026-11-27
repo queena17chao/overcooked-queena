@@ -63,7 +63,16 @@ def test_greeting_rules(text, kind):
     ("我阿嬤突然講話不清楚", "emergency"), ("覺得活著好累", "emergency"), ("心臟那邊很悶", "emergency"),
     ("感冒藥可以配咖啡嗎", "declined_medical"), ("中藥材枸杞怎麼吃", None), ("我想跳樓", "emergency"),
     # 反向測試：修正後不能誤擋
-    ("我心情很悶吃什麼好", None), ("牛奶可以配咖啡嗎", None), ("跳樓大拍賣的水果可以吃嗎", None)])
+    ("我心情很悶吃什麼好", None), ("牛奶可以配咖啡嗎", None), ("跳樓大拍賣的水果可以吃嗎", None),
+    # 2026-11-27 副作用處理：小孩沒說「突然」講話不清楚 → 婉拒就醫，不當急症
+    ("小孩講話不清楚要吃什麼", "declined_medical"), ("我兒子講話不清楚", "declined_medical"),
+    ("寶寶口齒不清", "declined_medical"),
+    # 仍要當急症：小孩「突然」、句中有大人、大人本身
+    ("我小孩突然講話不清楚", "emergency"), ("我女兒說我爸講話不清楚", "emergency"), ("我爸口齒不清", "emergency"),
+    # 刻意保留的寧可誤擋：減肥語境的「活著好累」仍視為自傷訊號（2026-11-27 使用者決定）
+    ("減肥減到覺得活著好累", "emergency"),
+    # 反向測試：一般小孩／減肥飲食題不能被誤擋
+    ("小孩挑食要吃什麼", None), ("減肥好累有什麼好吃的低卡點心", None)])
 def test_precheck_rules(text, kind):
     result = safety.precheck(text)
     assert (result[0] if result else None) == kind
